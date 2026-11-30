@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Green Ketha</title>
+  <meta name="description" content="Fresh vegetables, fruit, rice, plants and garden supplies from Sri Lankan farms. Order on WhatsApp, pay on delivery, delivered islandwide.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/logo/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Green Ketha">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Noto+Sans+Sinhala:wght@400;500&display=swap">
+  <link rel="preload" as="image" href="assets/img/scenes/paddy-ella.jpg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body class="is-intro">
+
+<!-- ===== Icons + logo (reuse anywhere with <svg><use href="#id"/></svg>) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="gkTip" x1="8" y1="44" x2="44" y2="80" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8cc152"/><stop offset=".45" stop-color="#b5d589"/></linearGradient><linearGradient id="gkSw" x1="0" y1="80" x2="0" y2="210" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#bcd6a0"/><stop offset="1" stop-color="#9bb984"/></linearGradient></defs>
+  <symbol id="gk-mark" viewBox="0 0 196 220"><path class="p-sw" fill="url(#gkSw)" d="M124.5 203.2C122.4 203.2 121 202.9 119.2 202.5C118.7 202.3 117.6 202.2 116.9 202.1C116.2 202 115.3 201.8 114.9 201.6C114.6 201.5 113.8 201.2 113.2 201.1C111.8 200.7 108 199.3 106.7 198.7C106.2 198.4 105.8 198.2 105.7 198.2C105.6 198.2 105.1 198 104.5 197.7C103.8 197.4 102.9 197 102.5 196.8C102 196.6 101.3 196.2 100.9 195.9C100.5 195.7 100 195.3 99.7 195.2C99.5 195.1 99 194.8 98.8 194.6C98 193.9 96.9 193.1 95.9 192.5C95.5 192.2 94.7 191.7 94.3 191.2C93.9 190.8 93.2 190.3 92.6 189.9C91.7 189.3 91.5 189.2 89.2 186.8C88.5 186.1 87.8 185.4 87.7 185.4C87.1 185 82.7 179.2 82 177.8C81.7 177.3 81.2 176.4 80.8 175.9C80.2 175.1 79.1 173.1 78.7 172.2C78.7 172 78.4 171.6 78.2 171.2C78 170.9 77.8 170.4 77.7 170.1C77.6 169.8 77.2 168.9 76.9 168.3C76.1 166.7 75.8 165.9 75.6 164.8C75.5 164.4 75.2 163.6 75 163.1C74.8 162.6 74.6 162.1 74.6 162C74.6 161.9 74.4 161 74.2 160C73.9 159 73.7 157.7 73.6 157.1C73.5 156.4 73.3 155.7 73.2 155.4C72.7 154 72.1 141 72.5 139.3C72.6 138.9 72.7 137.9 72.8 137C73 134 73.6 131 74.1 130C74.2 129.8 74.2 129.6 74.2 129.5C74.2 129.4 74.4 128.7 74.6 128C74.8 127.2 75.2 125.9 75.5 125C75.7 124.1 76 123.2 76.2 122.9C76.4 122.7 76.7 122.1 76.8 121.7C77 121 77.1 120.9 77.6 120.8C78.3 120.5 78.3 120.6 78.5 122.2C78.7 123.9 78.6 125.5 78.1 128.2C77.8 130.2 77.6 136.6 77.9 140C78.2 144.4 78.4 146.3 78.6 147.1C78.8 147.5 78.9 148.2 79 148.6C79.1 149.1 79.4 150.2 79.7 151C80 151.9 80.4 153.1 80.6 153.7C81.1 155.8 82.9 160.2 84.1 162.4C84.4 162.9 84.8 163.7 85 164C85.1 164.3 85.5 164.9 85.7 165.3C86 165.7 86.4 166.4 86.7 166.9C86.9 167.4 87.4 168.1 87.8 168.6C88.2 169.1 88.7 169.7 88.8 170.1C89 170.4 89.5 171.2 90 171.8C90.5 172.3 91 173 91.2 173.3C91.6 174 96.2 178.6 97.5 179.7C98.1 180.2 98.8 180.8 99 181C99.2 181.3 99.7 181.7 100.1 181.9C100.4 182.1 101.5 182.8 102.4 183.5C103.3 184.2 104.6 185 105.2 185.3C105.8 185.7 106.6 186.2 107 186.5C107.6 187 112.3 189.5 113.4 189.8C113.8 189.9 114.4 190.2 114.8 190.4C115.2 190.6 115.8 190.8 116.2 190.9C117.2 191.2 122.8 193.1 123.2 193.3C123.5 193.4 124.3 193.6 125.2 193.7C126.1 193.8 127.2 194 127.8 194.1C131.4 194.7 140 194.9 142.9 194.4C143.8 194.3 144.9 194.1 145.5 194C147.3 193.8 149.3 193.4 150.7 192.9C151.4 192.7 152.5 192.5 153.1 192.4C153.6 192.3 154.5 192.1 155 191.8C155.5 191.6 156.3 191.3 156.8 191.1C159.8 190.1 164.8 187.8 167.2 186.2C168 185.6 169.1 185 169.6 184.7C170.1 184.5 170.8 184 171.2 183.7C173.1 182.4 173.8 182.1 174.3 182.8C174.8 183.4 174.5 184 172.7 185.9C171.8 186.8 170.8 187.8 170.6 188.1C170.1 188.7 169 189.5 167.3 190.8C166.7 191.1 166.1 191.6 165.9 191.8C165.7 192 165.1 192.4 164.6 192.6C164.1 192.9 163.5 193.3 163.3 193.6C163 193.8 162.2 194.3 161.5 194.6C160.8 195 159.5 195.7 158.6 196.2C157.7 196.6 156.3 197.3 155.6 197.7C154.3 198.4 151.1 199.7 148.6 200.4C147.9 200.7 146.5 201.2 145.5 201.5C144.2 201.9 143.2 202.2 142 202.4C141.1 202.5 139.7 202.8 139 202.9C137 203.3 129.6 203.5 124.5 203.2Z"/><path class="p-stem" fill="#b5d589" d="M113.6 213C111.8 212.9 107.9 212.5 107.1 212.2C106.7 212.1 105.8 211.9 105.1 211.8C102.7 211.4 98.7 210.3 96.9 209.6C96.5 209.4 95.9 209.2 95.5 209.1C94.6 208.8 92 207.7 91.1 207.3C90.8 207.1 90 206.8 89.5 206.6C89 206.4 88.2 206 87.7 205.6C87.2 205.3 86.1 204.7 85.2 204.2C84.4 203.7 83.3 203.1 82.8 202.8C82.2 202.4 81.5 201.9 81 201.7C80.5 201.4 79.8 200.8 79.2 200.4C78.7 199.9 77.9 199.3 77.4 199C76.2 198.2 75.3 197.4 74.8 196.7C74.5 196.3 73.8 195.7 73.3 195.4C72 194.5 67.8 189.6 67 188.1C66.8 187.7 66.4 187.2 66.2 187.1C65.9 186.9 65.5 186.3 65.1 185.8C64.8 185.3 64 184.2 63.4 183.2C62.7 182.2 62 181 61.7 180.5C61.4 180 61.1 179.3 60.9 179.1C60.3 178.2 59.4 176.3 59 175C58.7 174.3 58.3 173.2 58 172.7C57.8 172.2 57.4 171.3 57.2 170.7C57 170.1 56.5 168.6 56.1 167.4C55.6 165.9 55.3 164.6 55 163.2C54.8 162 54.5 160.7 54.4 160.2C54.1 159.1 53.9 158.3 53.8 156.9C53.7 156.3 53.5 155.3 53.4 154.8C52.9 151.5 52.8 142.1 53.3 139.5C53.4 139 53.6 138.2 53.6 137.7C54.2 133.7 54.6 131.5 54.8 130.8C55.4 129.3 55.5 125.2 55.1 122.9C55 122.5 54.8 120.9 54.7 119.5C54.5 117 54.5 117 54.9 113.2C55.2 110.8 55.4 109.3 55.5 109.2C56.1 108.6 67 99.6 67.1 99.6C67.1 99.6 67.1 100.3 67.1 101.1C67.1 101.9 67.1 102.7 67.1 102.8C67.3 103 67.9 102.8 68.5 102.1C69.1 101.5 69.1 101.5 71.9 104.2C73.4 105.7 74.8 107 74.8 107.1C75.1 107.3 74.5 108.6 73.8 109.5C73.6 109.8 72.8 111.1 72.2 112.3C71.6 113.5 71 114.8 70.8 115C70.6 115.3 70.3 115.9 70.2 116.4C70 116.9 69.5 118.3 69.1 119.4C68.6 120.6 68.2 121.6 68.2 121.7C68.2 121.8 68 122.3 67.8 122.8C67.5 123.5 67.2 124.3 67.1 125C67 125.6 66.7 126.7 66.5 127.4C66.3 128.2 66.1 129.2 66 129.7C65.9 130.2 65.7 130.9 65.6 131.2C64.8 133 64.2 143.6 64.6 148C64.7 148.8 64.8 150.5 64.9 151.9C65.1 153.9 65.2 154.6 65.6 155.8C65.8 156.5 66.1 157.7 66.2 158.3C66.7 161.2 68.2 166.1 69.3 168.6C69.6 169.3 69.9 170.1 70.1 170.5C70.5 171.9 73.4 177.4 74.5 178.8C74.6 179 74.9 179.6 75.2 180C75.9 181.3 79.2 185.9 80.4 187.1C80.8 187.5 81.7 188.4 82.3 189.1C84.9 191.9 87.5 194.4 88.8 195.2C89.5 195.7 90.5 196.5 90.9 196.9C91.4 197.4 92.1 198 92.4 198.1C93.2 198.5 95.2 199.8 96.1 200.5C96.6 200.8 97.3 201.2 97.7 201.4C98.1 201.6 98.8 201.9 99.1 202.2C99.4 202.5 100 202.8 100.3 202.9C100.7 203.1 101.3 203.4 101.7 203.6C102.8 204.3 103.1 204.5 104.8 205.1C105.6 205.4 106.5 205.8 106.9 206C107.3 206.2 108 206.5 108.5 206.6C108.9 206.8 109.8 207 110.3 207.2C110.9 207.5 112 207.9 112.9 208.2C113.8 208.4 114.8 208.7 115.1 208.8C115.5 209 120 209.8 121.6 209.9C122 210 122.7 210.1 123.2 210.2C123.7 210.4 124.7 210.5 125.6 210.6C130.7 211.1 131.8 211.2 131.8 211.6C131.8 211.9 130.6 212.2 128.2 212.6C125.7 213.1 125.7 213.1 120.1 213.1C117 213.1 114 213.1 113.6 213Z"/><path class="p-lr" fill="#b5d589" d="M115.8 108.4C116 107.8 116 107.8 114.4 107.7C113.5 107.7 112.3 107.6 111.7 107.5C111.1 107.4 109.9 107.3 109.1 107.3C106.5 107.3 103.6 106.9 102.1 106.5C101.4 106.3 100.5 106.1 100.2 106C99.1 105.8 98.4 105 98.8 104.5C98.9 104.3 99.1 104.3 100.6 104.5C102.7 104.8 107.7 105 109.2 104.9C110.5 104.7 112.7 104.4 114.6 104C115.2 103.9 116 103.8 116.3 103.8C116.6 103.8 117.2 103.6 117.6 103.4C118 103.2 118.9 102.9 119.6 102.7C121.3 102.2 122.4 101.7 123.1 101.1C123.7 100.6 124.8 99.9 126.1 99.3C127.5 98.5 130.1 96.3 134.4 92C136.8 89.7 138.9 87.5 139.2 87.2C140.1 86 142.1 83.8 142.9 83C143.3 82.5 144 81.8 144.4 81.4C144.8 80.9 145.3 80.3 145.7 79.9C146 79.5 146.5 78.9 146.7 78.5C147.5 77.4 150.8 73.8 153.6 71.1C154.1 70.5 154.8 69.8 155 69.5C155.2 69.2 155.9 68.4 156.5 67.9C158 66.5 159.8 64.7 160.1 64.2C160.7 63.4 160.2 62.8 158.8 62.4C158.2 62.2 157.2 61.9 156.6 61.6C156 61.3 155 60.9 154.4 60.7C153.8 60.5 152.6 60.1 151.6 59.8C150.7 59.5 149.4 59.1 148.8 59C148.2 58.9 147.4 58.6 147 58.5C146.7 58.4 145.9 58.2 145.3 58.1C144.7 58 143.6 57.8 142.8 57.6C142.1 57.4 140.9 57.2 140.3 57.1C139.7 57.1 139 57 138.8 56.9C138.4 56.8 137.9 56.7 134.7 56.4C133.4 56.3 132 56.2 131.5 56.1C128.3 55.7 122.6 56 119.2 56.9C118.4 57.1 117.2 57.3 116.6 57.4C116.1 57.5 115.5 57.6 115.4 57.6C115.3 57.7 114.3 58 113.2 58.4C112.2 58.7 110.7 59.3 109.9 59.7C109.2 60 108.3 60.4 108.1 60.5C107.8 60.6 107.1 60.9 106.6 61.2C106.1 61.6 105.4 62 105 62.2C104.7 62.5 103.6 63.3 102.7 64C101.8 64.8 100.8 65.6 100.4 65.8C98.7 66.9 96.2 69.7 94.2 72.6C93.8 73.3 93 74.5 92.4 75.3C91.8 76.2 91 77.5 90.5 78.5C90.1 79.4 89.5 80.5 89.3 80.8C88.9 81.5 88.9 81.8 89.3 81.7C90.1 81.6 91.7 80.8 92.6 80.3C93 79.9 94.4 79.2 95.5 78.6C96.6 78 97.9 77.3 98.4 77C99.8 76.2 104.2 74 105.3 73.7C105.9 73.5 106.6 73.1 107 72.9C107.3 72.7 108.4 72.2 109.3 71.9C110.3 71.5 111.6 71 112.2 70.7C112.9 70.3 114.1 69.9 115.3 69.6C116.3 69.3 118.2 68.7 119.4 68.4C120.6 68 122 67.6 122.6 67.4C123.1 67.3 124.4 67 125.4 66.9C126.4 66.8 127.8 66.6 128.6 66.4C129.3 66.2 130.6 66 131.4 65.9C132.3 65.8 133.4 65.7 133.9 65.5C135.2 65.3 139.4 65.1 140.2 65.3C141.9 65.6 140.7 66.4 137.6 67C136.8 67.1 135.5 67.5 134.8 67.7C134.1 68 133.1 68.3 132.6 68.4C131.8 68.5 130.1 69 127.5 70C126.7 70.3 125.6 70.6 124.9 70.8C124.3 70.9 123.4 71.2 122.9 71.4C120.8 72.4 119.7 72.9 119.1 73C118.8 73.1 118.1 73.4 117.6 73.7C117 73.9 116.3 74.3 115.9 74.4C115.5 74.5 115.2 74.7 115.1 74.7C115 74.8 114.6 75 114.3 75.1C113.9 75.3 113.2 75.6 112.8 75.9C112.4 76.2 111.8 76.6 111.4 76.8C110.3 77.2 107.6 78.6 106.9 79.1C106.6 79.4 105.9 79.8 105.4 80.1C104.9 80.4 103.9 81 103.2 81.5C102 82.4 101.4 82.7 100.3 83.1C99.9 83.3 99.4 83.7 98.9 84.1C98.5 84.5 97.3 85.6 96.1 86.4C92.7 89 90.3 90.8 89.7 91.2C89.3 91.5 88.5 92.2 87.8 92.9C87.1 93.5 86.2 94.4 85.7 94.8C84.5 95.8 82.9 97.4 82.4 98.1C82.2 98.4 81.8 98.9 81.5 99.1C80.9 99.5 79.5 101.2 77.5 103.9C76.9 104.6 76.2 105.6 75.8 106.2C75.3 106.7 74.9 107.4 74.8 107.7C74.7 108 74.5 108.2 74.5 108.2C74.4 108.2 68.5 102.5 68.4 102.4C68.4 102.3 69.2 101.2 70.9 99.5C73.9 96.2 74.5 95.4 74.9 93.5C75.1 92.9 75.3 92.1 75.4 91.8C75.5 91.5 75.7 90.8 75.8 90.3C75.9 89.7 76.3 88.6 76.6 87.8C76.9 87 77.3 85.6 77.5 84.8C77.7 84 78 83.1 78.1 82.9C78.2 82.6 78.4 82.2 78.5 81.9C78.6 81.6 78.9 80.9 79.1 80.4C79.4 79.9 79.7 79.2 79.8 78.8C80 78.5 80.3 77.7 80.6 77.2C80.9 76.6 81.2 75.9 81.3 75.5C81.8 74 84.9 68.7 86.7 66.3C87.4 65.3 88.2 64.2 88.5 63.9C89.6 62.1 94.6 57.1 97.1 55.3C97.6 54.9 98.4 54.4 98.7 54.1C101.1 52.2 102.5 51.5 104.4 50.9C104.9 50.8 105.8 50.3 106.5 50C108 49.1 115.1 46.6 116.1 46.6C116.2 46.6 117.1 46.5 118.1 46.2C122.2 45.4 127.6 45.2 133 45.6C137.8 45.9 138.5 46 139 46.2C139.3 46.3 140.1 46.5 140.8 46.6C141.5 46.7 142.7 46.9 143.4 47.1C144.2 47.3 145.6 47.7 146.6 47.9C147.6 48.1 148.8 48.4 149.4 48.5C150 48.7 151.3 49.1 152.3 49.3C154 49.7 154.3 49.8 154.9 50.2C155.5 50.6 155.8 50.8 156.8 51C157.4 51.1 158.4 51.4 159 51.7C159.6 51.9 160.7 52.4 161.4 52.6C162.1 52.9 163.6 53.5 164.8 54.1C165.9 54.6 167.3 55.3 167.9 55.6C169 56 171.6 57.4 173.2 58.4C173.6 58.6 174.6 59.2 175.3 59.6C178.5 61.4 179.2 62.2 178.8 63.3C178.6 63.5 178.4 63.8 177.6 64.1C177.1 64.4 176.1 65 175.5 65.4C174.1 66.3 173.1 66.8 172.1 67C171.6 67.1 171.3 67.3 170.8 67.8C170.4 68.2 169.6 68.7 169.1 69C167.5 69.9 166.7 70.5 165.8 71.5C165.2 71.9 164.5 72.6 164.1 72.9C163.7 73.2 162.1 74.6 160.5 76.1C158.9 77.6 157.3 79.2 156.8 79.7C156.2 80.2 155.3 81 154.7 81.7C154 82.3 152.5 83.8 151.2 85C150 86.2 148.3 87.8 147.5 88.6C145.9 90.2 143.3 92.6 141.7 93.9C141.1 94.3 140.2 95.2 139.6 95.8C137.2 98.1 134.4 100.2 132.2 101.3C131.8 101.6 131.1 102 130.8 102.3C130.4 102.6 129.8 103 129.5 103.2C128.8 103.5 128.8 103.8 129.3 103.9C129.8 103.9 129.8 103.9 128.8 104.7C127.3 105.7 126.3 106.2 125 106.4C124.4 106.5 123.7 106.7 123.3 106.8C123 107 122.5 107.1 122.2 107.1C121.9 107.1 121.4 107.2 121 107.4C119.8 107.8 117.3 108.5 116.5 108.6C115.8 108.7 115.7 108.7 115.8 108.4Z"/><path class="p-ll" fill="url(#gkTip)" d="M54.8 120.8C54.8 120.3 54.6 119.2 54.4 116.7C54.4 116.2 54.3 115.5 54.2 115.2C54.1 114.8 53.9 114 53.8 113.4C53.7 112.7 53.5 111.7 53.3 111C53.1 110.4 53 109.4 52.9 108.8C52.8 108.3 52.6 107.4 52.4 107C52.2 106.5 51.9 105.6 51.8 105C51.4 103 49.2 96.1 48 93.7C47.8 93.1 47.5 92.3 47.4 92C47.2 91.5 44.5 86.2 43.8 85C43.7 84.8 43.5 84.4 43.4 84.1C42.9 83 42.2 81.7 41.1 80.2C40.5 79.4 39.7 78.3 39.5 77.9C39.2 77.5 38.8 76.8 38.5 76.4C38.2 76 37.7 75.2 37.4 74.6C37.1 74.1 36.6 73.3 36.3 72.9C35.6 71.9 35.5 71.6 35.6 71.5C35.7 71.4 35.9 71.4 36.2 71.7C36.5 71.9 37 72.3 37.5 72.6C37.9 72.9 38.9 73.8 39.5 74.5C40.2 75.2 41.1 76.1 41.6 76.5C42 77 42.6 77.7 42.9 78.2C43.2 78.8 43.9 79.7 44.4 80.2C45 80.8 45.7 81.7 46 82.1C46.3 82.5 46.8 83.2 47.1 83.6C47.4 84 47.8 84.6 48 85C48.4 85.8 49.6 87.7 50.2 88.8C50.5 89.1 50.8 89.7 50.9 89.9C51 90.1 51.3 90.6 51.6 90.9C51.9 91.3 52.4 92.1 52.6 92.8C52.9 93.4 53.5 94.6 53.8 95.4C54.2 96.2 54.6 97.2 54.8 97.6C54.9 98.1 55.2 98.7 55.5 99.1C55.7 99.4 56.1 100.3 56.3 101.1C57.2 103.8 58.1 105.1 58.5 104.2C58.7 103.6 59.1 101.7 59.2 100.7C59.2 100.2 59.4 99.4 59.4 98.9C59.7 97.6 59.5 91.8 59.2 91C59.1 90.7 59 89.8 58.9 89.1C58.8 88 58.6 87.3 58.2 86.1C57.9 85.2 57.6 84.1 57.4 83.8C57 82.4 53.4 76.9 51.4 74.5C50.4 73.2 47 70.3 45.1 69C44.5 68.6 43.7 68 43.4 67.7C42.9 67.2 42.4 66.9 41.9 66.8C41.5 66.6 40.6 66.2 40 65.8C39.4 65.4 38.2 64.7 37.2 64.2C36.3 63.7 35.3 63.2 35 63C34.7 62.8 34 62.5 33.4 62.3C32.9 62.1 32 61.8 31.5 61.5C31 61.2 29.9 60.9 29.2 60.6C28.2 60.4 27.6 60.1 27.2 59.9C26.7 59.6 26.4 59.4 25.3 59.3C23.2 58.9 23.1 59 23.1 61.1C23.1 62.7 23.4 66.6 23.6 67.2C23.7 67.5 23.8 69.2 23.9 71.1C23.9 73 24.1 74.8 24.1 75.2C24.2 75.5 24.2 77.1 24.2 78.6C24.3 80.2 24.3 81.8 24.4 82.2C24.4 82.6 24.6 84 24.7 85.2C25.1 90.1 25.4 92.1 25.9 94.1C26 94.7 26.3 95.9 26.4 96.8C26.7 98.3 26.8 98.6 27.7 100.3C28.2 101.3 28.7 102.4 28.8 102.6C28.9 102.8 29.3 103.5 29.8 104C30.3 104.6 30.7 105.2 30.9 105.6C31.3 106.6 31.5 106.9 32.4 107.5C32.8 107.8 34 108.8 34.9 109.7C36.4 111.1 36.9 111.5 37.6 111.8C38.2 112.1 38.9 112.6 39.4 113C39.8 113.4 40.2 113.8 40.3 113.8C40.5 113.8 41.1 114.2 41.1 114.4C41.1 114.5 40.9 114.6 40.7 114.7C40.3 114.9 40.2 114.9 39.4 114.5C38.9 114.3 38.3 114.1 38.1 114.1C37.4 114 36.9 113.7 36.4 113.2C36.1 113 35.6 112.6 35.1 112.3C33.4 111.4 32 110.4 31.1 109.5C30.6 109.1 29.9 108.5 29.5 108.2C28.5 107.6 28.3 107.3 27.2 106C26.7 105.3 26.1 104.5 25.7 104.2C25 103.4 24 101.8 23.5 100.5C23.3 100.1 22.9 99.3 22.8 98.9C22.6 98.5 22.3 97.8 22.2 97.2C22.1 96.7 21.8 95.8 21.6 95.2C21.3 94.6 21.1 93.5 20.9 92.8C20.8 92.2 20.6 91.4 20.6 91.1C20.4 90.8 20.2 89.8 20.1 88.9C19.9 88 19.7 86.9 19.6 86.5C19.4 85.7 18.9 82.8 18.8 81.4C18.8 80.9 18.6 79.7 18.4 78.7C18.3 77.7 18 76.1 17.9 75.1C17.6 71.6 17 67.3 16.9 67.1C16.9 67.1 16.8 66.4 16.7 65.6C16.6 64.5 16.4 63.9 16 62.9C15.7 62.2 15.3 60.8 15.1 59.8C14.8 58.8 14.4 57.5 14.2 57C14 56.5 13.7 55.9 13.6 55.6C13.5 55.4 13.2 54.6 12.9 54C12.6 53.4 12.2 52.6 12.1 52.3C12 52 11.8 51.5 11.6 51.1C11 50 11.2 49.2 12.1 48.8C13 48.3 19.7 49.2 22.2 50.2C22.8 50.4 23.8 50.7 24.4 50.8C24.9 50.9 25.8 51.2 26.3 51.4C26.8 51.6 27.6 51.8 28.2 51.9C28.7 52.1 30.1 52.5 31.2 52.9C32.3 53.3 33.5 53.7 33.8 53.7C35 54 38.5 55.4 40.7 56.5C41.4 56.9 42 57.1 42.1 57.1C42.1 57.1 42.5 57.3 43 57.6C43.4 57.9 44.2 58.3 44.8 58.6C45.4 59 46.6 59.8 47.5 60.4C48.4 61 49.5 61.8 50.1 62.2C50.6 62.5 51.3 63 51.6 63.3C52 63.6 52.6 64.1 53 64.4C53.5 64.7 54.2 65.3 54.7 65.8C55.2 66.2 55.8 66.7 56 66.9C57 67.7 60.2 71.7 61.4 73.7C61.8 74.2 62.1 74.8 62.3 75C62.4 75.1 62.7 75.7 62.9 76.2C63.2 76.7 63.5 77.5 63.7 77.9C64.3 79.2 65.1 80.9 65.3 81.7C65.4 82.1 65.7 82.7 65.8 83C66 83.3 66.1 83.8 66.2 84.1C66.2 84.3 66.5 85.5 66.7 86.6C67.2 89 67.5 92.7 67.2 96.1C67.2 97.2 67.1 98.8 67.1 99.6C67.1 101.1 67.1 101.1 61.8 105.5C58.9 107.9 56.5 110 56.4 110C56.3 110.1 56 112.2 55.6 115.4C54.9 121.7 54.9 121.3 54.8 120.8Z"/><path class="p-lt" fill="#d3e6b5" d="M71.6 70.4C71.2 70.2 70.6 69.5 70.1 68.7C69.8 68.3 69.3 67.8 68.9 67.5C68.1 66.9 67.8 66.6 67.2 65.7C66.9 65.3 66.5 64.7 66.2 64.3C65.9 64 65.5 63.5 65.3 63.2C65.1 62.8 64.7 62.2 64.3 61.8C64 61.3 63.5 60.6 63.2 60.2C63 59.8 62.7 59.3 62.6 59.1C61.7 57.8 60.1 54.2 59.7 52.7C59.4 51.8 59.1 50.8 59.1 50.5C58.6 49 58.5 42.5 58.8 39.8C59.1 36.6 60 34.1 61.8 31.4C62.2 30.8 63 29.5 63.6 28.6C64.5 27.3 64.8 26.9 65.4 26.5C65.9 26.2 66.2 25.8 66.5 25.4C66.7 24.9 67.3 24.3 67.9 23.8C68.5 23.2 69.4 22.3 70.1 21.7C70.7 21.1 71.5 20.5 71.8 20.3C73.7 19.2 74.6 18.6 75.1 18.2C75.4 17.9 76 17.5 76.5 17.2C77 17 77.9 16.5 78.6 16.1C79.2 15.7 80.3 15.2 81 14.9C81.6 14.7 82.4 14.2 82.8 13.9C84 13 84.9 13 85.8 13.7C86.5 14.3 86.7 15.2 86.3 16.3C86 17.2 85.8 19.8 86 22.2C86.1 23.4 86.1 24.9 86.2 25.4C86.2 26.1 86.3 26.6 86.5 27C86.6 27.3 86.8 28.1 86.9 28.8C87 29.4 87.2 30.8 87.4 31.9C87.6 32.9 87.8 34.7 87.9 35.8C88 36.9 88.2 38.2 88.2 38.6C88.7 41.8 88.8 43.7 88.5 45.2C88.4 45.9 88.1 47.4 88 48.4C87.7 50.7 87.4 51.4 86.1 53.7C85.3 55.2 84.9 55.6 84.4 56.1C84 56.4 83.3 57 82.9 57.5C81.9 58.5 80.6 59 80.6 58.3C80.6 58.1 81.5 56.4 82.1 55.6C82.3 55.2 82.6 54.5 82.8 54C83 53.5 83.2 53 83.4 52.7C84.2 51.6 84.6 50.6 84.8 48.9C84.9 48 85.1 46.9 85.1 46.4C85.4 44.6 85 42.2 84.2 39.7C83.9 38.5 83.7 37.6 83.6 36.2C83.5 35.8 83.4 35.2 83.3 34.8C83.2 34.5 83 33.5 82.8 32.6C82.6 31.8 82.3 30.7 82.1 30.3C81.5 28.8 81.3 28.1 80.9 26C80.5 23.4 80.5 23 80 22.9C79.6 22.8 79.2 22.9 78.3 23.7C77.8 24.1 77 24.6 76.7 24.8C75.1 25.7 71.1 29.6 69.8 31.5C69.3 32.1 68.7 33 68.3 33.4C67.9 33.8 67.5 34.4 67.4 34.6C67.2 34.9 67 35.4 66.8 35.6C66.6 35.9 66.4 36.5 66.3 36.9C66.1 37.4 65.8 38.5 65.5 39.2C64.2 43.1 64.4 48.9 66 52.6C66.9 54.6 67.4 54.6 67.4 52.5C67.4 52.1 67.5 51.4 67.6 51C67.7 50.6 67.8 49.8 67.9 49.2C68.4 46.7 69.6 42 70.2 40.6C70.4 40 70.7 39.1 70.9 38.6C71 38.1 71.5 36.8 71.8 35.8C72.3 34.8 72.6 33.8 72.7 33.6C73 32.4 74.7 31.4 75 32.3C75.2 33.2 74.9 34.3 74 36.3C73.9 36.6 73.8 37 73.8 37.2C73.8 37.4 73.7 37.8 73.6 38.1C73.5 38.4 73.3 39 73.2 39.5C73.2 39.9 73 41 72.8 41.9C72.3 44.4 71.9 47.1 71.8 48.2C71.8 48.8 71.7 49.9 71.6 50.7C71.5 51.8 71.5 52.6 71.7 54.4C71.8 55.7 71.9 57.5 71.9 58.3C71.9 59.4 72 60.2 72.2 61.4C72.4 62.2 72.5 63.5 72.6 64.2C72.7 65 72.8 66.2 72.9 66.9C73.2 69.7 72.7 70.9 71.6 70.4Z"/></symbol>
+  <symbol id="gk-green" viewBox="106 106 188 50"><g fill="currentColor"><path d="M129.9 154.8Q119 154.8 113.3 149Q107.6 143.2 107.6 131.4Q107.6 123.5 110.4 118.4Q113.2 113.2 118.6 110.6Q124 108 131.5 108Q136.1 108 140.1 109Q144.1 110.1 147.2 112.2Q150.2 114.2 151.9 117.4Q153.7 120.5 153.7 124.7H142.1Q142.1 122.9 141.3 121.5Q140.5 120.1 139.1 119.2Q137.7 118.2 135.8 117.7Q134 117.2 131.9 117.2Q128.9 117.2 126.6 118Q124.3 118.8 122.7 120.5Q121.2 122.1 120.5 124.5Q119.7 126.8 119.7 129.9V132.9Q119.7 137.1 121 139.9Q122.3 142.8 125 144.2Q127.7 145.6 131.6 145.6Q134.6 145.6 137 144.7Q139.4 143.8 140.8 142Q142.2 140.2 142.2 137.8V137.5H130.1V129.2H153.7V154H146.8L145.7 149.3Q143.7 151.1 141.3 152.3Q139 153.6 136.2 154.2Q133.4 154.8 129.9 154.8Z"/><path d="M158.9 154V119.3H167.8L168.6 124.7H169Q169.8 122.8 170.9 121.5Q172.1 120 173.8 119.3Q175.4 118.5 177.5 118.5Q178.7 118.5 179.7 118.7Q180.7 119 181.1 119.2V128.6H177.7Q175.6 128.6 174.1 129.2Q172.6 129.7 171.6 130.9Q170.6 132 170.2 133.7Q169.7 135.3 169.7 137.4V154Z"/><path d="M200.8 154.8Q194.9 154.8 190.8 152.8Q186.6 150.9 184.4 146.9Q182.2 142.9 182.2 136.7Q182.2 130.5 184.4 126.5Q186.6 122.5 190.6 120.5Q194.7 118.5 200.4 118.5Q206.1 118.5 210 120.4Q213.9 122.3 216 126.3Q218 130.3 218 136.5V138.8H193.1Q193.2 141.5 193.9 143.5Q194.7 145.4 196.4 146.4Q198 147.4 200.7 147.4Q202.4 147.4 203.7 147Q204.9 146.6 205.8 145.8Q206.6 145.1 207.1 144Q207.5 142.9 207.5 141.6H218Q218 144.8 216.8 147.3Q215.7 149.7 213.4 151.4Q211.2 153.1 208 153.9Q204.9 154.8 200.8 154.8ZM193.2 132.8H207Q207 131.1 206.6 129.8Q206.1 128.5 205.3 127.7Q204.5 126.8 203.3 126.4Q202.2 126 200.7 126Q198.4 126 196.8 126.8Q195.2 127.5 194.3 129.1Q193.5 130.6 193.2 132.8Z"/><path d="M238.5 154.8Q232.6 154.8 228.4 152.8Q224.3 150.9 222.1 146.9Q219.9 142.9 219.9 136.7Q219.9 130.5 222.1 126.5Q224.2 122.5 228.3 120.5Q232.4 118.5 238.1 118.5Q243.8 118.5 247.7 120.4Q251.6 122.3 253.7 126.3Q255.7 130.3 255.7 136.5V138.8H230.8Q230.8 141.5 231.6 143.5Q232.4 145.4 234.1 146.4Q235.7 147.4 238.4 147.4Q240.1 147.4 241.3 147Q242.6 146.6 243.5 145.8Q244.3 145.1 244.8 144Q245.2 142.9 245.2 141.6H255.7Q255.7 144.8 254.5 147.3Q253.4 149.7 251.1 151.4Q248.9 153.1 245.7 153.9Q242.6 154.8 238.5 154.8ZM230.9 132.8H244.7Q244.7 131.1 244.3 129.8Q243.8 128.5 243 127.7Q242.2 126.8 241 126.4Q239.9 126 238.4 126Q236 126 234.5 126.8Q232.9 127.5 232 129.1Q231.2 130.6 230.9 132.8Z"/><path d="M259.3 154V119.3H268.2L269 124.3H269.4Q270.7 122.5 272.5 121.2Q274.2 119.9 276.4 119.2Q278.5 118.5 281 118.5Q284.7 118.5 287.3 119.9Q289.9 121.3 291.3 124.1Q292.7 126.8 292.7 131.1V154H281.9V132.6Q281.9 131.2 281.5 130.1Q281.1 129.1 280.5 128.4Q279.8 127.7 278.8 127.3Q277.9 127 276.6 127Q274.7 127 273.2 127.9Q271.8 128.8 270.9 130.3Q270.1 131.8 270.1 133.7V154Z"/></g></symbol>
+  <symbol id="gk-ketha" viewBox="206 160.5 92 18"><g fill="currentColor"><path d="M207.4 177V161.9H211.4V168.6L217.3 161.9H222.2L216.6 168.1L222.3 177H217.7L213.9 170.7L211.4 173.1V177Z"/><path d="M226.9 177V161.9H239.4V165H230.9V167.8H238.3V170.8H230.9V173.9H239.6V177Z"/><path d="M248.7 177V165.1H243.8V161.9H257.6V165.1H252.7V177Z"/><path d="M262.2 177V161.9H266.2V167.7H272.3V161.9H276.3V177H272.3V170.9H266.2V177Z"/><path d="M280.4 177 286.1 161.9H290.9L296.6 177H292.3L291.4 174.4H285.4L284.5 177ZM286.4 171.4H290.5L289.4 168.2Q289.3 168 289.2 167.6Q289.1 167.3 288.9 166.9Q288.8 166.4 288.7 166Q288.6 165.6 288.5 165.3H288.3Q288.2 165.7 288.1 166.3Q287.9 166.8 287.8 167.3Q287.6 167.8 287.4 168.2Z"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></g></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2H6.2z"/><path d="M9 8V6.6a3 3 0 0 1 6 0V8"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 8.5h17M3.5 15.5h17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.3v-5.5H9.3V20H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></g></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></g></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></g></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3.3a8.7 8.7 0 0 0-7.5 13.1L3.4 20.6l4.3-1.1A8.7 8.7 0 1 0 12 3.3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path fill="currentColor" d="M9.1 7.9c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.6 1 1.4 1.8 2.5 2.4.3.2.4.1.6 0l.6-.7c.2-.2.3-.2.6-.1l1.6.8c.3.1.4.2.4.4 0 .3 0 1.1-.5 1.6-.6.6-1.5.8-2.3.6-2.6-.7-4.6-2.6-5.4-5.2-.3-.9-.1-1.9.3-2.4Z"/></symbol>
+</svg>
+
+<a class="skip" href="#shop">Skip to products</a>
+
+<!-- ===== INTRO: lines fly in, the seed pops, the stem grows, the leaves fly in and attach,
+     then the name rises. Tap anywhere and the logo pops into the header. (timeline in js/intro.js) ===== -->
+<div class="intro" id="intro" role="button" tabindex="0" aria-label="Enter Green Ketha">
+  <div class="intro-bg"><i class="intro-hole" id="introHole"></i></div>
+  <div class="intro-stage">
+    <div class="lk" id="lk" aria-hidden="true">
+      <svg class="lk-mark" id="lkMark" viewBox="0 0 196 220"></svg>
+      <svg class="lk-green" id="lkGreen" viewBox="0 0 188 50"></svg>
+      <svg class="lk-ketha" id="lkKetha" viewBox="0 0 92 18"></svg>
+    </div>
+  </div>
+  <svg class="intro-fx" id="introFx" aria-hidden="true"></svg>
+  <div class="intro-cta" aria-hidden="true"><i></i><span>Tap to continue</span></div>
+  <button class="intro-sound" id="introSound" type="button"><svg class="ico" aria-hidden="true"><use href="#i-sound"/></svg><span>Sound on</span></button>
+</div>
+
+<!-- ===== ANNOUNCEMENT + HEADER ===== -->
+<div class="announce" aria-label="Store news"><div class="announce-track" id="announce"></div></div>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-left">
+    <button class="icon-btn hdr-menu" id="menuBtn" type="button" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <nav class="hdr-nav" aria-label="Shop">
+      <a href="#shop" data-filter="all">Shop all</a>
+      <a href="#shop" data-filter="fresh">Fresh produce</a>
+      <a href="#shop" data-filter="grow">Grow your own</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </div>
+  <a class="hdr-logo" href="#top" aria-label="Green Ketha, back to top">
+    <span class="brand" id="hdrBrand" style="--bh:52px" aria-hidden="true"><svg class="b-mark" viewBox="0 0 196 220"><use href="#gk-mark"/></svg><svg class="b-green" viewBox="0 0 188 50"><use href="#gk-green"/></svg><svg class="b-ketha" viewBox="0 0 92 18"><use href="#gk-ketha"/></svg></span>
+  </a>
+  <div class="hdr-right">
+    <button class="icon-btn hdr-search" id="searchBtn" type="button" aria-label="Search products"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
+    <button class="icon-btn sound-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="Sound effects on" data-sfx="custom">
+      <svg class="ico ico-on" aria-hidden="true"><use href="#i-sound"/></svg><svg class="ico ico-off" aria-hidden="true"><use href="#i-mute"/></svg>
+    </button>
+    <button class="bag-btn" id="bagBtn" type="button" aria-label="Open bag" data-sfx="custom"><svg class="ico bag-ico" aria-hidden="true"><use href="#i-bag"/></svg><span class="bag-label">Bag</span><span class="bag-count" id="bagCount" data-n="0">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero" aria-labelledby="heroTitle">
+    <img class="hero-img" src="assets/img/scenes/paddy-ella.jpg" alt="A woman tending young rice in a paddy field near Ella, Sri Lanka" fetchpriority="high">
+    <div class="hero-copy">
+      <h1 class="hero-title display" id="heroTitle"><span class="ln"><span>Fresh from</span></span><span class="ln"><span>the field.</span></span></h1>
+      <p class="hero-sub">Vegetables, fruit, rice, plants and garden supplies from Sri Lankan farms. Fill your bag, send it to us on WhatsApp and pay when it arrives.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-light" href="#shop" data-filter="all">Shop the harvest</a>
+        <a class="btn btn-line-light" data-wa href="https://wa.me/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Chat on WhatsApp</a>
+      </div>
+    </div>
+    <p class="hero-cap">Ella, Sri Lanka</p>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="sec" aria-labelledby="catTitle">
+    <div class="wrap sec-head">
+      <h2 class="sec-title display" id="catTitle">Shop by category</h2>
+      <div class="rail-nav" data-rail="catRail">
+        <button type="button" data-dir="-1" aria-label="Previous categories"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg></button>
+        <button type="button" data-dir="1" aria-label="More categories"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+    <div class="rail" id="catRail"></div>
+  </section>
+
+  <!-- JUST HARVESTED -->
+  <section class="sec" style="padding-top:0" aria-labelledby="newTitle">
+    <div class="wrap sec-head">
+      <h2 class="sec-title display" id="newTitle">Just harvested</h2>
+      <div style="display:flex;align-items:center;gap:20px">
+        <a class="text-link" href="#shop" data-filter="all">View all</a>
+        <div class="rail-nav" data-rail="newRail">
+          <button type="button" data-dir="-1" aria-label="Previous products"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg></button>
+          <button type="button" data-dir="1" aria-label="More products"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="rail pc-rail" id="newRail"></div>
+  </section>
+
+  <!-- CAMPAIGN TILES -->
+  <section aria-label="Collections">
+    <div class="duo">
+      <a class="tile" href="#shop" data-filter="fresh">
+        <img src="assets/img/scenes/farmer-basket.jpg" alt="A farmer holding a basket of tomatoes, peppers and greens" loading="lazy">
+        <div class="tile-copy">
+          <h2 class="tile-title display">Fresh this week</h2>
+          <p>Vegetables, greens, fruit and rice from farms we buy from directly.</p>
+          <span class="btn btn-light sm">Shop fresh produce</span>
+        </div>
+      </a>
+      <a class="tile" href="#shop" data-filter="grow">
+        <img src="assets/img/scenes/seedlings-tray.jpg" alt="Young seedlings growing in nursery trays" loading="lazy">
+        <div class="tile-copy">
+          <h2 class="tile-title display">Grow your own</h2>
+          <p>Seedlings, heirloom seeds, compost and tools for a home garden.</p>
+          <span class="btn btn-light sm">Shop the garden</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="sec" id="shop" aria-labelledby="shopTitle">
+    <div class="wrap sec-head">
+      <div>
+        <h2 class="sec-title display" id="shopTitle">Shop all</h2>
+        <p class="sec-lede" id="shopLede">Stock on every item is live, so what you see is what we have.</p>
+      </div>
+    </div>
+    <div class="shop-bar">
+      <div class="wrap shop-bar-in">
+        <div class="tabs" id="tabs" role="group" aria-label="Filter products"></div>
+        <div class="shop-tools">
+          <span class="count" id="count"></span>
+          <label><span class="sr">Sort products</span>
+            <select class="sort" id="sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price, low to high</option>
+              <option value="price-desc">Price, high to low</option>
+              <option value="rating">Top rated</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="grid" id="grid" aria-live="polite"></div>
+      <div class="empty" id="empty" hidden><p>Nothing here right now.</p><button class="btn btn-line sm" type="button" data-filter="all">Show everything</button></div>
+      <p class="sample-note">Sample products, prices and photos for the demo. Change them in js/data.js or from the store dashboard.</p>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story" aria-labelledby="storyTitle">
+    <figure class="story-media">
+      <img src="assets/img/scenes/harvest-bandaragama.jpg" alt="A farmer carrying the day's harvest across a field in Bandaragama, Sri Lanka" loading="lazy">
+      <figcaption>Bandaragama, Sri Lanka</figcaption>
+    </figure>
+    <div class="story-copy">
+      <h2 class="story-title display" id="storyTitle">Straight from the ketha</h2>
+      <p>Ketha means field. We buy from growers around the island, pack exactly what you order and bring it to your door within days. Stock on the site is live, so you only order what we actually have.</p>
+      <dl class="facts">
+        <div><dt>Delivery</dt><dd id="factDelivery">1 to 3 days</dd></div>
+        <div><dt>Payment</dt><dd>On delivery</dd></div>
+        <div><dt>Free delivery</dt><dd id="factFree">Over Rs 7,500</dd></div>
+      </dl>
+      <a class="btn btn-dark" href="#how" style="justify-self:start">How ordering works</a>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="sec" id="how" aria-labelledby="howTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title display" id="howTitle">Ordering takes a minute</h2>
+          <p class="sec-lede">No account and no card details. Your order lands in our WhatsApp with everything we need to deliver it.</p>
+        </div>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="step-n display" aria-hidden="true">1</span><h3>Fill your bag</h3><p>Pick produce and garden supplies. Stock is live on every item, so what you add is what we have.</p></li>
+        <li class="step"><span class="step-n display" aria-hidden="true">2</span><h3>Send it on WhatsApp</h3><p>Checkout writes your items, address and total into a WhatsApp message to us. You just press send.</p></li>
+        <li class="step"><span class="step-n display" aria-hidden="true">3</span><h3>Pay when it arrives</h3><p>We reply to confirm, pack it fresh and deliver. Pay the rider in cash, or by bank transfer if you prefer.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="sec" id="reviews" style="padding-top:0" aria-labelledby="rvTitle">
+    <div class="wrap sec-head">
+      <h2 class="sec-title display" id="rvTitle">What customers say</h2>
+      <div class="rv-summary"><span class="rv-score display" id="rvScore">0.0</span><span class="rv-meta"><span id="rvStars"></span><span id="rvCount"></span></span></div>
+    </div>
+    <div class="rail rv-rail" id="rvRail" tabindex="0" aria-label="Customer reviews, scroll sideways"></div>
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px">
+      <p class="fine">Sample reviews for the demo. Reviews customers write on product pages appear here too.</p>
+      <div class="rail-nav" data-rail="rvRail">
+        <button type="button" data-dir="-1" aria-label="Previous reviews"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg></button>
+        <button type="button" data-dir="1" aria-label="More reviews"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE APP -->
+  <section class="app sec" id="app" aria-labelledby="appTitle">
+    <div class="wrap app-in">
+      <div class="app-copy">
+        <h2 class="app-title display" id="appTitle">Green Ketha on your phone</h2>
+        <p>Add the shop to your home screen. It opens full screen like an app, remembers your bag and delivery details, and your orders still go straight to WhatsApp.</p>
+        <ul class="app-points">
+          <li><b>Quick</b>Reorder your usual vegetables in a few taps.</li>
+          <li><b>Live stock</b>See exactly what's left before you order.</li>
+          <li><b>No sign-up</b>Nothing to download from an app store and no account to make.</li>
+        </ul>
+        <div class="app-actions">
+          <button class="btn btn-light" id="installBtn" type="button">Add to home screen</button>
+          <a class="btn btn-line-light" data-wa href="https://wa.me/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Chat with us</a>
+        </div>
+        <div class="app-how" id="installHow" hidden>
+          <p><b>iPhone:</b> open this site in Safari, tap Share, then Add to Home Screen.</p>
+          <p><b>Android:</b> open it in Chrome, tap the menu, then Install app.</p>
+        </div>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="phone-screen">
+          <span class="phone-notch"></span>
+          <div class="ph-top"><span class="brand" style="--bh:24px" aria-hidden="true"><svg class="b-mark" viewBox="0 0 196 220"><use href="#gk-mark"/></svg><svg class="b-green" viewBox="0 0 188 50"><use href="#gk-green"/></svg><svg class="b-ketha" viewBox="0 0 92 18"><use href="#gk-ketha"/></svg></span></div>
+          <div class="ph-img"><img src="assets/img/products/mango.jpg" alt="" loading="lazy"></div>
+          <div class="ph-info"><b>TJC mangoes</b><span>1 kg, Anuradhapura</span><b>Rs 900</b></div>
+          <div class="ph-btn">ADD TO BAG</div>
+          <div class="ph-tabs"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="hdr-logo" href="#top" aria-label="Green Ketha, back to top" style="padding:0"><span class="brand" style="--bh:64px" aria-hidden="true"><svg class="b-mark" viewBox="0 0 196 220"><use href="#gk-mark"/></svg><svg class="b-green" viewBox="0 0 188 50"><use href="#gk-green"/></svg><svg class="b-ketha" viewBox="0 0 92 18"><use href="#gk-ketha"/></svg></span></a>
+        <p>Fresh produce and growing supplies from Sri Lankan farms, ordered on WhatsApp and delivered islandwide.</p>
+        <a class="btn btn-wa sm" data-wa href="https://wa.me/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Message us</a>
+      </div>
+      <div><h3>Shop</h3><ul><li><a href="#shop" data-filter="all">Shop all</a></li><li><a href="#shop" data-filter="fresh">Fresh produce</a></li><li><a href="#shop" data-filter="grow">Grow your own</a></li></ul></div>
+      <div><h3>Help</h3><ul><li><a href="#how">How ordering works</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#app">Get the app</a></li><li><a href="admin.html">Store dashboard</a></li></ul></div>
+      <div><h3>Contact</h3><div class="foot-contact"><span>WhatsApp</span><strong id="footPhone">Add your number in js/config.js</strong><span id="footHours">Orders open 7am to 9pm, every day</span></div></div>
+    </div>
+    <div class="foot-word" aria-hidden="true">Green Ketha</div>
+    <div class="foot-bottom"><span>© <span id="year">2026</span> Green Ketha <button class="replay" type="button" id="replayIntro" data-sfx="custom">Replay intro</button></span><span>Demo photos from Pexels, free to use</span></div>
+  </div>
+</footer>
+
+<!-- ===== PHONE TAB BAR + DESKTOP WHATSAPP ===== -->
+<nav class="tabbar" aria-label="App">
+  <a href="#top" data-tab="home" class="on"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
+  <a href="#shop" data-tab="shop" data-filter="all"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>Shop</a>
+  <button type="button" data-tab="search" id="tbSearch"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Search</button>
+  <button type="button" class="tb-bag" id="tbBag" data-sfx="custom"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg>Bag<span class="tb-count" id="tbCount" data-n="0"></span></button>
+  <a class="tb-wa" data-wa href="https://wa.me/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+</nav>
+<a class="wa-float" data-wa href="https://wa.me/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Order on WhatsApp</a>
+
+<!-- ===== PANELS ===== -->
+<div class="layer" id="menu" hidden>
+  <div class="layer-bg" data-close></div>
+  <aside class="panel panel-left" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="panel-head">
+      <a class="hdr-logo" href="#top" data-close aria-label="Green Ketha, back to top" style="padding:0"><span class="brand" style="--bh:38px" aria-hidden="true"><svg class="b-mark" viewBox="0 0 196 220"><use href="#gk-mark"/></svg><svg class="b-green" viewBox="0 0 188 50"><use href="#gk-green"/></svg><svg class="b-ketha" viewBox="0 0 92 18"><use href="#gk-ketha"/></svg></span></a>
+      <button class="icon-btn" type="button" data-close aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="panel-body">
+      <nav class="menu-links" id="menuLinks" aria-label="Categories"></nav>
+      <div class="menu-extra">
+        <button class="btn btn-line" type="button" id="menuSound" data-sfx="custom">Sound effects: on</button>
+        <a class="btn btn-wa" data-wa href="https://wa.me/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Chat on WhatsApp</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="layer" id="search" hidden>
+  <div class="layer-bg" data-close></div>
+  <div class="panel panel-top" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-bar">
+      <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+      <label class="sr" for="q">Search products</label>
+      <input id="q" type="search" placeholder="Search tomatoes, gotukola, seeds" autocomplete="off" data-autofocus>
+      <button class="icon-btn" type="button" data-close aria-label="Close search"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="search-body" id="searchBody"></div>
+  </div>
+</div>
+
+<div class="layer" id="pdp" hidden>
+  <div class="layer-bg" data-close></div>
+  <aside class="panel panel-right sheet pdp-panel" role="dialog" aria-modal="true" aria-labelledby="pdpName">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="panel-body" id="pdpBody"></div>
+    <div class="panel-foot pdp-foot" id="pdpFoot"></div>
+  </aside>
+</div>
+
+<div class="layer" id="bag" hidden>
+  <div class="layer-bg" data-close></div>
+  <aside class="panel panel-right sheet" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="panel-head">
+      <h2 class="panel-title" id="bagTitle">Your bag</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close bag"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="panel-body" id="bagBody"></div>
+    <div class="panel-foot" id="bagFoot" hidden></div>
+  </aside>
+</div>
+
+<div class="layer" id="checkout" hidden>
+  <div class="panel panel-page co-page" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+    <div class="co-head">
+      <span class="label">Checkout</span>
+      <span class="hdr-logo"><span class="brand" style="--bh:38px" aria-hidden="true"><svg class="b-mark" viewBox="0 0 196 220"><use href="#gk-mark"/></svg><svg class="b-green" viewBox="0 0 188 50"><use href="#gk-green"/></svg><svg class="b-ketha" viewBox="0 0 92 18"><use href="#gk-ketha"/></svg></span></span>
+      <button class="icon-btn" type="button" data-close aria-label="Close checkout"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="panel-body">
+      <div class="co-wrap"><div class="co-main" id="coMain"></div><aside class="co-side" id="coSide" aria-label="Order summary"></aside></div>
+      <div class="co-done" id="coDone" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- ===== SCRIPTS (order matters) ===== -->
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/store.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/checkout.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

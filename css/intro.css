@@ -1,0 +1,61 @@
+/*
+  GREEN KETHA — intro.css
+  The logo builds itself on a white screen: lines fly in from the edges, a seed pops,
+  the stem and inner swoosh draw themselves, the three leaves fly in and attach, then
+  the logo slides left and "Green KETHA" rises letter by letter.
+  Tap anywhere: the logo pops, flies into the header, and the white opens out in a
+  circle to show the shop. All timings live in js/intro.js.
+*/
+.intro { position: fixed; inset: 0; z-index: 200; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.intro.leaving { cursor: default; pointer-events: none; }
+.intro:focus-visible { outline: none; }
+
+/* white screen with a hole that opens from the logo when you enter */
+.intro-bg { position: absolute; inset: 0; overflow: hidden; }
+.intro-hole {
+  position: absolute; left: 50%; top: 50%; width: 0; height: 0; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 200vmax #fff;
+}
+
+.intro-stage { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; padding-bottom: 6vh; }
+
+/* the logo: same proportions as the original artwork (298 x 220) */
+.lk { position: relative; width: min(80vw, 640px, 60vh * 1.3545); aspect-ratio: 298 / 220; }
+.lk > svg { position: absolute; display: block; }
+.lk-mark { left: 0; top: 0; width: calc(196 / 298 * 100%); height: 100%; overflow: visible; }
+.lk-green { left: calc(106 / 298 * 100%); top: calc(106 / 220 * 100%); width: calc(188 / 298 * 100%); height: calc(50 / 220 * 100%); color: var(--ink); overflow: hidden; }
+.lk-ketha { left: calc(206 / 298 * 100%); top: calc(160.5 / 220 * 100%); width: calc(92 / 298 * 100%); height: calc(18 / 220 * 100%); color: var(--ink); overflow: hidden; }
+.lk-mark .leaf { transform-box: view-box; }
+.intro.flying .lk-green, .intro.flying .lk-ketha { overflow: visible; }
+
+/* full-screen layer for the flying lines, trails and sparks */
+.intro-fx { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+/* tap prompt */
+.intro-cta {
+  position: absolute; left: 50%; bottom: calc(7vh + env(safe-area-inset-bottom)); transform: translate(-50%, 10px);
+  display: flex; align-items: center; gap: 12px; color: var(--ink); opacity: 0;
+  font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+  transition: opacity .7s, transform .7s var(--ease);
+}
+.intro.ready .intro-cta { opacity: 1; transform: translate(-50%, 0); }
+.intro-cta i { position: relative; width: 10px; height: 10px; border-radius: 50%; background: var(--leaf-2); }
+.intro-cta i::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px solid var(--leaf-2); animation: ctaPulse 1.8s ease-out infinite; }
+@keyframes ctaPulse { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
+
+.intro-sound {
+  position: absolute; right: var(--pad); top: calc(16px + env(safe-area-inset-top));
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px;
+  color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  border: 1px solid var(--line); background: #fff; transition: color .2s, border-color .2s, opacity .3s;
+}
+.intro-sound:hover { color: var(--ink); border-color: var(--ink); }
+.intro-sound .ico { width: 16px; height: 16px; }
+
+.intro.leaving .intro-cta, .intro.leaving .intro-sound { opacity: 0; transition: opacity .2s; }
+
+@media (max-width: 699px) {
+  .intro-stage { padding-bottom: 10vh; }
+  .lk { width: min(84vw, 70vh * 1.3545); }
+}
