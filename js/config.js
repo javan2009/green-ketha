@@ -27,7 +27,7 @@ window.GK_CONFIG = {
 
   /* Intro / logo reveal */
   introEveryVisit: true,     // false = play the intro once per browser session
-  introAutoEnter: 7,         // seconds before the site opens by itself if nobody taps
+  introAutoEnter: 8,         // seconds "Tap to open" waits before playing the intro anyway (without sound)
 
   /* Checkout */
   showOnlinePaymentSoon: true,   // shows a greyed-out "Card or online payment, coming soon" option

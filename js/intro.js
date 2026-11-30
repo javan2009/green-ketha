@@ -2,6 +2,9 @@
    GREEN KETHA — intro.js
    The logo builds itself, then pops into the page.
 
+   0. "Tap to open": a green seed waits in the middle of a white screen.
+      That tap is what lets the browser play sound, so everything after it
+      has sound. The seed then drops into place.
    1. Lines fly in from the edges of the screen and meet at one point.
    2. A seed pops there, and the stem grows from it in a line, round the
       curve and up, while the inner swoosh sweeps the other way.
@@ -9,17 +12,20 @@
       trailing a line, and snap onto the stem with a little burst.
    4. The finished leaf mark pops, slides left, and "Green" then "KETHA"
       rise letter by letter (like the jitter.video reference).
-   5. Tap anywhere (or wait): the logo pops, its three pieces fly into the
-      header, and the white opens out in a circle to show the shop.
+   5. The logo pops, its three pieces fly into the header, and the white
+      opens out in a circle to show the shop. (Tapping again skips ahead.)
 
    The logo shapes come from the <symbol>s at the top of index.html, so the
    intro and the header always match.
 
-   Sound: browsers block audio until the first tap, so the build is often
-   silent on a first visit and the pop on the tap is what you hear. After
-   that, "Replay intro" in the footer plays the whole thing with sound.
+   Sound: browsers never play sound before the visitor's first tap, which is
+   why step 0 exists. Where the browser already allows sound (the installed
+   app, regular visitors in Chrome, "Replay intro"), step 0 is skipped and
+   the logo builds straight away with sound. If nobody taps within
+   introAutoEnter seconds, it plays anyway, silently.
+   Phones that support it give a small vibration on each pop.
 
-   All times below are milliseconds from the start.
+   All times below are milliseconds from the tap.
    ===================================================================== */
 (function () {
   const cfg = window.GK_CONFIG;
@@ -34,7 +40,8 @@
     bloom: 2020,                // finished mark pops
     shift: 2240, shiftDur: 720, // mark slides left
     green: 2420, ketha: 2800,   // letters rise
-    ready: 3560                 // "Tap to continue"
+    ready: 3560,                // logo complete
+    hold: 650                   // pause on the finished logo before it pops into the page
   };
   const LEAVES = [
     { cls: "p-ll", ax: 65, ay: 101, at: 1080, rot: -170, bend: .32, from: (w, h) => [-(w * .55 + 80), -h * .22] },
@@ -49,7 +56,7 @@
   const SHIFT = 51 / 298;       // the mark starts centred, then slides left by this much of the logo width
 
   let el, lk, mark, green, ketha, fx, opts = {}, template = null;
-  let state = "idle", anims = [], timers = [], autoTimer = 0, sways = [];
+  let state = "idle", anims = [], timers = [], autoTimer = 0, gateTimer = 0, sways = [], parts = null, startedAt = 0;
 
   function seen() { try { return sessionStorage.getItem("gk-intro") === "1"; } catch (e) { return false; } }
   function markSeen() { try { sessionStorage.setItem("gk-intro", "1"); } catch (e) { /* ignore */ } }
@@ -63,6 +70,13 @@
   const play = (node, frames, o) => { const a = node.animate(frames, o); anims.push(a); return a; };
   const later = (ms, fn) => timers.push(setTimeout(fn, ms));
   const sfx = (ms, name, ...args) => later(ms, () => { if (Sound.running) Sound.play(name, ...args); });
+  /* a short vibration on phones that support it (only after a tap, and only with sound on) */
+  const buzz = ms => {
+    try {
+      const ua = navigator.userActivation;
+      if (Sound.enabled && navigator.vibrate && (!ua || ua.hasBeenActive)) navigator.vibrate(ms);
+    } catch (e) { /* ignore */ }
+  };
 
   /* smooth path through points (Catmull-Rom as cubic Béziers) */
   function curve(P) {
@@ -125,10 +139,10 @@
     if (!template) template = el.cloneNode(true);
     if (!cfg.introEveryVisit && seen() && !o.replay) { el.remove(); reveal(); done(); return; }
     lk = $("#lk"); mark = $("#lkMark"); green = $("#lkGreen"); ketha = $("#lkKetha"); fx = $("#introFx");
-    state = "building"; anims = []; timers = []; sways = [];
+    state = "gate"; anims = []; timers = []; sways = [];
 
-    el.addEventListener("click", enter);
-    el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); enter(); } });
+    el.addEventListener("click", onTap);
+    el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onTap(); } });
     document.addEventListener("keydown", onEsc);
     $("#introSound").addEventListener("click", e => {
       e.stopPropagation();
@@ -136,13 +150,35 @@
     });
     syncSoundLabel();
     setTimeout(() => el && el.focus({ preventScroll: true }), 50);
-    Sound.tryAutoplay();
+    parts = buildLogo();
 
-    const parts = buildLogo();
-    if (FX.reduce) { ready(parts); return; }
-    build(parts);
+    // 0. wait for the tap, unless the browser already allows sound
+    Sound.canAutoplay().then(ok => { if (ok) start("auto"); });
+    gateTimer = setTimeout(() => start("timeout"), Math.max(3, Number(cfg.introAutoEnter) || 8) * 1000);
   }
   function onEsc(e) { if (e.key === "Escape") enter(); }
+  function onTap() {
+    if (state === "gate") start("tap");
+    else if (performance.now() - startedAt > 700) enter();   // a second tap skips ahead
+  }
+
+  /* the tap (or the browser's permission) starts the show */
+  function start(how) {
+    if (state !== "gate") return;
+    state = "building"; startedAt = performance.now();
+    clearTimeout(gateTimer);
+    if (how === "tap") { Sound.unlock(); buzz(8); }
+    if (how !== "timeout") Sound.play("plant");
+    el.classList.remove("gate");
+    el.setAttribute("aria-label", "Skip intro");
+    if (FX.reduce) {
+      if (how !== "timeout") Sound.play("bloom");
+      lk.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
+      later(900, () => ready(parts));
+      return;
+    }
+    build(parts);
+  }
 
   function syncSoundLabel() {
     const b = $("#introSound"); if (!b) return;
@@ -160,8 +196,21 @@
     play(lk, [{ transform: `translateX(${shift}px)` }, { transform: "none" }],
       { delay: T.shift, duration: T.shiftDur, easing: "cubic-bezier(.7,0,.2,1)", fill: "both" });
 
-    // 1. lines fly in from the edges and meet at the seed
+    // 0. the waiting seed drops into place
     const seed = scr(...SEED), far = Math.hypot(W, H) * .6;
+    const gs = $("#gateSeed");
+    if (gs) {
+      const g = gs.getBoundingClientRect(), dx = seed[0] - (g.left + g.width / 2), dy = seed[1] - (g.top + g.height / 2);
+      play(gs, [
+        { transform: "translate(0px,0px) scale(1)" },
+        { transform: "translate(0px,0px) scale(.65)", offset: .1 },
+        { transform: `translate(${(dx * .45).toFixed(1)}px, ${(dy * .45 - 46).toFixed(1)}px) scale(1.15)`, offset: .45 },
+        { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(.75)`, offset: .97 },
+        { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(0)` }
+      ], { duration: T.seed, easing: "cubic-bezier(.45,0,.55,1)", fill: "forwards" });
+    }
+
+    // 1. lines fly in from the edges and meet at the seed
     [-168, -126, -80, -34, 16, 64, 130].forEach((deg, i) => {
       const a = (deg + (Math.random() - .5) * 14) * Math.PI / 180, len = far * (.8 + Math.random() * .3);
       const x0 = seed[0] + Math.cos(a) * len, y0 = seed[1] + Math.sin(a) * len;
@@ -190,6 +239,7 @@
     play(ring, [{ transform: "scale(.4)", opacity: 0 }, { transform: "scale(.4)", opacity: 1, offset: .01 }, { transform: "scale(5)", opacity: 0 }],
       { delay: T.seed, duration: 700, easing: "cubic-bezier(.2,.7,.3,1)", fill: "both" });
     sfx(T.seed, "seed");
+    later(T.seed, () => buzz(14));
 
     P["p-stem"].setAttribute("mask", "url(#gkiStem)");
     P["p-sw"].setAttribute("mask", "url(#gkiSw)");
@@ -240,12 +290,14 @@
       const pan = i === 0 ? -.7 : i === 1 ? .7 : 0;
       sfx(f.at, "flight", pan, T.fly / 1000);
       sfx(f.at + T.fly - 30, "attach", i, pan * .5);
+      later(f.at + T.fly - 30, () => buzz(6));
     });
 
     // 4. the finished mark pops, slides left, and the name rises
     play(mark, [{ transform: "scale(1)" }, { transform: "scale(1.08)", offset: .32 }, { transform: "scale(.97)", offset: .68 }, { transform: "scale(1)" }],
       { delay: T.bloom, duration: 520, easing: "ease-out" });
     sfx(T.bloom, "bloom");
+    later(T.bloom, () => buzz(12));
     P.green.forEach((p, i) => play(p, [{ transform: "translateY(58px)" }, { transform: "none" }],
       { delay: T.green + i * 60, duration: 640, easing: "cubic-bezier(.2,.85,.25,1)", fill: "both" }));
     P.ketha.forEach((p, i) => play(p, [{ transform: "translateY(22px)" }, { transform: "none" }],
@@ -255,12 +307,11 @@
     later(T.ready, () => ready(P));
   }
 
-  /* the logo is complete: clean up, sway the leaves, wait for a tap */
+  /* the logo is complete: clean up, let the leaves sway, then pop into the page */
   function ready(P) {
     if (state !== "building") return;
     state = "ready";
     finishBuild(P);
-    el.classList.add("ready");
     if (!FX.reduce) {
       LEAVES.forEach((f, i) => {
         const g = P[f.cls]; g.style.transformOrigin = `${f.ax}px ${f.ay}px`;
@@ -268,23 +319,25 @@
           { duration: 1700 + i * 350, iterations: Infinity, direction: "alternate", easing: "ease-in-out" }));
       });
     }
-    autoTimer = setTimeout(enter, Math.max(2, Number(cfg.introAutoEnter) || 7) * 1000);
+    autoTimer = setTimeout(enter, FX.reduce ? 1200 : T.hold);
   }
   /* jump straight to the finished logo (used when tapping early) */
   function finishBuild(P) {
     timers.forEach(clearTimeout); timers = [];
     anims.forEach(a => { try { a.cancel(); } catch (e) { /* ignore */ } }); anims = [];
     fx.innerHTML = "";
-    const parts = P || { "p-stem": mark.querySelector(".p-stem"), "p-sw": mark.querySelector(".p-sw") };
-    parts["p-stem"].removeAttribute("mask"); parts["p-sw"].removeAttribute("mask");
+    el.classList.remove("gate");
+    const gate = el.querySelector(".intro-gate"); if (gate) gate.remove();
+    const pp = P || parts;
+    pp["p-stem"].removeAttribute("mask"); pp["p-sw"].removeAttribute("mask");
     mark.querySelectorAll("defs, circle").forEach(n => n.remove());
   }
 
   /* ---------- tap: the logo pops off into the header ---------- */
   function enter() {
-    if (state !== "building" && state !== "ready") return;
+    if (state !== "gate" && state !== "building" && state !== "ready") return;
     state = "leaving";
-    clearTimeout(autoTimer);
+    clearTimeout(autoTimer); clearTimeout(gateTimer);
     finishBuild();
     sways.forEach(a => a.cancel()); sways = [];
     markSeen();
@@ -292,6 +345,7 @@
     el.classList.add("leaving");
     Sound.unlock();
     Sound.play("popoff");
+    later(90, () => buzz(16));
 
     if (FX.reduce) {
       reveal();

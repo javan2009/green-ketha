@@ -4,10 +4,11 @@
    files to host. Each recipe in SFX below is a few lines: change the
    numbers to change the sound.
 
-   Browsers block sound until the visitor taps or clicks once. The intro
-   tries anyway (some browsers allow it for sites you visit often) and
-   otherwise the sound starts on the first tap. The intro's sounds are
-   "streak" to "popoff" below, in the order they play.
+   Browsers block sound until the visitor taps or clicks once, so the
+   intro opens on "Tap to open" and that tap starts the animation with
+   sound. Where the browser already allows sound (installed app, regular
+   visitors in Chrome), canAutoplay() says so and the intro skips the tap.
+   The intro's sounds are "plant" to "popoff" below, in playing order.
 
    Sound.play("add")      play a named sound
    Sound.set(false)       mute (remembered in this browser)
@@ -40,6 +41,8 @@
   }
   /* Call from a click or tap. */
   function unlock() {
+    // iPhone: play like media, so the sound still plays when the silent switch is on (iOS 17+)
+    try { if (navigator.audioSession && enabled) navigator.audioSession.type = "playback"; } catch (e) { /* ignore */ }
     if (!build()) return false;
     if (ctx.state === "suspended") ctx.resume().catch(() => {});
     return true;
@@ -50,6 +53,22 @@
     if (ctx.state === "running") return true;
     try { ctx.resume().catch(() => {}); } catch (e) { /* ignore */ }
     return ctx.state === "running";
+  }
+  /* Ask the browser whether sound may play before any tap (installed app, regular
+     visitors in Chrome, sound already unlocked). Resolves true or false within ~0.3 s. */
+  function canAutoplay(wait = 300) {
+    try {
+      const policy = navigator.getAutoplayPolicy && navigator.getAutoplayPolicy("audiocontext");
+      if (policy === "disallowed" || policy === "allowed-muted") return Promise.resolve(false);
+    } catch (e) { /* not supported */ }
+    if (!build()) return Promise.resolve(false);
+    if (ctx.state === "running") return Promise.resolve(true);
+    return new Promise(res => {
+      let settled = false;
+      const end = v => { if (!settled) { settled = true; res(v); } };
+      try { ctx.resume().then(() => end(ctx.state === "running"), () => end(false)); } catch (e) { end(false); }
+      setTimeout(() => end(ctx.state === "running"), wait);
+    });
   }
   const running = () => ctx && ctx.state === "running";
 
@@ -103,6 +122,12 @@
   }
   /* ---------------- recipes ---------------- */
   const SFX = {
+    // intro 0: the visitor taps and the seed drops into place
+    plant() {
+      tone({ type: "sine", f: 880, f2: 1320, dur: .06, vol: .16, attack: .002 });
+      tone({ type: "triangle", f: 440, f2: 400, dur: .12, vol: .08, attack: .002 });
+      noise({ type: "bandpass", f: 3200, f2: 700, q: 1.6, at: .05, dur: .55, vol: .06, attack: .4, pan: [0, .25] });
+    },
     // intro 1: a line streaking in from one side of the screen
     streak(pan = 0, sec = .5) {
       noise({ type: "bandpass", f: 700, f2: 4800, q: 2.4, dur: sec + .06, vol: .1, attack: sec * .8, pan: [pan, pan * .5, 0], rev: .35 });
@@ -173,7 +198,7 @@
   };
 
   window.Sound = {
-    unlock, tryAutoplay,
+    unlock, tryAutoplay, canAutoplay,
     get running() { return running(); },
     play(name, ...args) { try { if (live() && SFX[name]) SFX[name](...args); } catch (e) { /* never break the page over audio */ } },
     get enabled() { return enabled; },
