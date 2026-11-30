@@ -5,7 +5,7 @@
    Photos: cached after the first view.
    Bump VERSION when you publish changes so phones pick them up.
    ===================================================================== */
-const VERSION = "gk-v3";
+const VERSION = "gk-v4";
 const CORE = [
   "./", "./index.html", "./manifest.webmanifest",
   "./css/base.css", "./css/intro.css", "./css/layout.css", "./css/shop.css",

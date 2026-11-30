@@ -1,0 +1,76 @@
+/*
+  GREEN KETHA — intro.css
+  "Tap to open" first (that tap is what lets the browser play sound). Then, on a white
+  screen: the seed drops into place, lines fly in from the edges, the seed pops, the stem
+  and inner swoosh draw themselves, the three leaves fly in and attach, the logo slides
+  left and "Green KETHA" rises letter by letter. Then the logo pops, flies into the
+  header, and the white opens out in a circle to show the shop. Timings: js/intro.js.
+*/
+.intro { position: fixed; inset: 0; z-index: 200; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.intro.leaving { cursor: default; pointer-events: none; }
+.intro:focus-visible { outline: none; }
+
+/* white screen with a hole that opens from the logo when you enter */
+.intro-bg { position: absolute; inset: 0; overflow: hidden; }
+.intro-hole {
+  position: absolute; left: 50%; top: 50%; width: 0; height: 0; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 200vmax #fff;
+}
+
+.intro-stage { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; padding-bottom: 6vh; }
+
+/* the logo: same proportions as the original artwork (298 x 220) */
+.lk { position: relative; width: min(80vw, 640px, 60vh * 1.3545); aspect-ratio: 298 / 220; }
+.lk > svg { position: absolute; display: block; }
+.lk-mark { left: 0; top: 0; width: calc(196 / 298 * 100%); height: 100%; overflow: visible; }
+.lk-green { left: calc(106 / 298 * 100%); top: calc(106 / 220 * 100%); width: calc(188 / 298 * 100%); height: calc(50 / 220 * 100%); color: var(--ink); overflow: hidden; }
+.lk-ketha { left: calc(206 / 298 * 100%); top: calc(160.5 / 220 * 100%); width: calc(92 / 298 * 100%); height: calc(18 / 220 * 100%); color: var(--ink); overflow: hidden; }
+.lk-mark .leaf { transform-box: view-box; }
+.intro.flying .lk-green, .intro.flying .lk-ketha { overflow: visible; }
+
+/* full-screen layer for the flying lines, trails and sparks */
+.intro-fx { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+/* "Tap to open": the seed waits in the middle. The tap unlocks sound, then the seed drops into place
+   and the logo builds. The label waits half a second so it never flashes when sound is already allowed. */
+.intro.gate .lk { visibility: hidden; }
+.intro-gate { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.gate-seed {
+  position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--leaf-2); animation: seedBreath 2.4s ease-in-out infinite;
+}
+.gate-seed::before, .gate-seed::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--leaf-2);
+  animation: seedRipple 2.4s cubic-bezier(.2,.6,.3,1) infinite;
+}
+.gate-seed::after { animation-delay: 1.2s; }
+.intro:not(.gate) .gate-seed { animation: none; }
+.intro:not(.gate) .gate-seed::before, .intro:not(.gate) .gate-seed::after { display: none; }
+@keyframes seedBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+@keyframes seedRipple { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(4.2); opacity: 0; } }
+
+.gate-label {
+  position: absolute; left: 50%; top: 52px; transform: translate(-50%, 8px);
+  display: grid; justify-items: center; gap: 10px; margin: 0; white-space: nowrap; opacity: 0;
+  font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink);
+  transition: opacity .2s, transform .2s;
+}
+.gate-label span { font-size: 12.5px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.intro.gate .gate-label { opacity: 1; transform: translate(-50%, 0); transition: opacity .7s .5s, transform .7s .5s var(--ease); }
+
+.intro-sound {
+  position: absolute; right: var(--pad); top: calc(16px + env(safe-area-inset-top));
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px;
+  color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  border: 1px solid var(--line); background: #fff; transition: color .2s, border-color .2s, opacity .3s;
+}
+.intro-sound:hover { color: var(--ink); border-color: var(--ink); }
+.intro-sound .ico { width: 16px; height: 16px; }
+
+.intro.leaving .intro-sound { opacity: 0; transition: opacity .2s; }
+
+@media (max-width: 699px) {
+  .intro-stage { padding-bottom: 10vh; }
+  .lk { width: min(84vw, 70vh * 1.3545); }
+}

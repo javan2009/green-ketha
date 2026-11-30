@@ -45,9 +45,10 @@
 
 <a class="skip" href="#shop">Skip to products</a>
 
-<!-- ===== INTRO: lines fly in, the seed pops, the stem grows, the leaves fly in and attach,
-     then the name rises. Tap anywhere and the logo pops into the header. (timeline in js/intro.js) ===== -->
-<div class="intro" id="intro" role="button" tabindex="0" aria-label="Enter Green Ketha">
+<!-- ===== INTRO: "Tap to open" (that tap unlocks the sound), then lines fly in, the seed pops,
+     the stem grows, the leaves fly in and attach, the name rises, and the logo pops into the header.
+     (timeline in js/intro.js) ===== -->
+<div class="intro gate" id="intro" role="button" tabindex="0" aria-label="Tap to open Green Ketha">
   <div class="intro-bg"><i class="intro-hole" id="introHole"></i></div>
   <div class="intro-stage">
     <div class="lk" id="lk" aria-hidden="true">
@@ -57,7 +58,10 @@
     </div>
   </div>
   <svg class="intro-fx" id="introFx" aria-hidden="true"></svg>
-  <div class="intro-cta" aria-hidden="true"><i></i><span>Tap to continue</span></div>
+  <div class="intro-gate" aria-hidden="true">
+    <i class="gate-seed" id="gateSeed"></i>
+    <p class="gate-label">Tap to open<span>Best with sound on</span></p>
+  </div>
   <button class="intro-sound" id="introSound" type="button"><svg class="ico" aria-hidden="true"><use href="#i-sound"/></svg><span>Sound on</span></button>
 </div>
 

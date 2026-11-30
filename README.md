@@ -76,19 +76,31 @@ The logo is your original artwork redrawn as vectors, split into pieces so it ca
 the inner swoosh, the three leaves, and the words "Green" and "KETHA". The shapes live once, as `<symbol>`s at the top
 of `index.html`, and the header, footer, menu, checkout, dashboard and intro all use them.
 
-The intro, on a white screen:
+The intro:
 
-1. Lines fly in from the edges and meet at one point. A seed pops there.
+0. **Tap to open.** A green seed waits on a white screen. Browsers never let a website play sound before
+   the visitor's first tap, so the intro asks for that tap first, and everything after it has sound.
+1. The seed drops into place, lines fly in from the edges and meet there, and the seed pops.
 2. The stem grows from the seed round the curve and up, while the inner swoosh sweeps the other way.
 3. The three leaves fly in from the left, right and top, each trailing a line, and snap onto the stem.
 4. The finished mark pops, slides left, and "Green" then "KETHA" rise letter by letter.
-5. Tap anywhere: the logo pops, its pieces fly into the header, and the white opens out in a circle to show the shop.
+5. The logo pops, its pieces fly into the header, and the white opens out in a circle to show the shop.
 
-Each step has its own sound (whooshes, a seed pop, a rising tone, a wooden note per leaf, a chord, the pop-off).
-Browsers do not let a site play sound before the visitor taps once, so on a first visit the build is usually silent
-and the pop-off on the tap is what you hear. **"Replay intro"** in the footer plays the whole thing again with sound.
+Each step has its own sound (the tap, whooshes, a seed pop, a rising tone, a wooden note per leaf, a chord,
+the pop-off), and phones that support it give a small vibration on each pop.
 
-- Timings are at the top of `js/intro.js`; the sounds are the `streak` to `popoff` recipes in `js/sound.js`.
+How the sound is made to reach as many people as possible:
+
+- The tap comes first, so every visitor who taps hears the whole thing, on any browser.
+- If the browser already allows sound (the site installed as an app on a phone or computer, or a regular
+  visitor in Chrome), "Tap to open" is skipped and the intro plays straight away with sound.
+- On iPhone (iOS 17 and later) the sound plays as media, so it is heard even with the silent switch on.
+  Visitors can turn it off with "Sound on" at the top right before they tap.
+- If nobody taps within `introAutoEnter` seconds (8), the intro plays anyway, silently.
+- "Replay intro" in the footer plays it again with sound.
+- In the Claude preview the site runs inside a frame, so there it always needs the tap.
+
+- Timings are at the top of `js/intro.js`; the sounds are the `plant` to `popoff` recipes in `js/sound.js`.
 - `introEveryVisit: false` plays the intro once per browser session.
 - `introAutoEnter: 7` opens the site by itself after 7 seconds if nobody taps.
 - Visitors can mute everything from the intro or the speaker icon in the header. The choice is remembered.
